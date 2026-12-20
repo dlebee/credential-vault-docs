@@ -1,0 +1,148 @@
+/* Credential Vault docs — colours and type from the design-system tokens.
+   Named webfonts are not loaded; stacks use the token fallbacks. */
+
+:root,
+html.dark,
+[data-theme="dark"] {
+  --bg: #111418;
+  --surface: #171a1f;
+  --surface-raised: #21262e;
+  --input-bg: #12151a;
+  --code-bg: #0e1114;
+  --line: #2c333c;
+  --line-strong: #4a5462;
+  --ink: #eef2f0;
+  --ink-muted: #9aa5ae;
+  --green-300: #6be6a8;
+  --green-400: #5cd699;
+  --green-600: #2e9e6b;
+  --charcoal-700: #38404d;
+  --charcoal-900: #171a1f;
+  --accent: #5cd699;
+  --on-accent: #0b1f15;
+  --accent-soft: #12261d;
+  --accent-line: #2a5c45;
+  --warning: #f2b84b;
+  --warning-soft: #2a2112;
+  --warning-line: #6b5124;
+  --danger: #ff8a7a;
+  --danger-soft: #2d1614;
+  --danger-line: #6e2f29;
+  --focus: #6be6a8;
+  --terminal-bg: #0b0d10;
+  --terminal-ink: #d6e2dc;
+  --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+html:not(.dark),
+[data-theme="light"] {
+  --bg: #f4f7f5;
+  --surface: #ffffff;
+  --surface-raised: #eef2f0;
+  --input-bg: #ffffff;
+  --code-bg: #eef2f0;
+  --line: #d9dfdc;
+  --line-strong: #8f9a95;
+  --ink: #111418;
+  --ink-muted: #4f5a63;
+  --accent: #1f7a52;
+  --on-accent: #ffffff;
+  --accent-soft: #e3f5ec;
+  --accent-line: #9fd6bb;
+  --warning: #8a5a00;
+  --warning-soft: #fbf0d9;
+  --warning-line: #e6c98f;
+  --danger: #b3261e;
+  --danger-soft: #fbe7e5;
+  --danger-line: #efb3ad;
+  --focus: #1f7a52;
+  --shadow-1: 0 1px 2px rgba(17, 20, 24, 0.06), 0 8px 24px rgba(17, 20, 24, 0.08);
+}
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+
+  --vp-c-bg: var(--bg);
+  --vp-c-bg-alt: var(--surface);
+  --vp-c-bg-soft: var(--surface-raised);
+  --vp-c-bg-elv: var(--surface);
+  --vp-c-divider: var(--line);
+  --vp-c-border: var(--line);
+  --vp-c-gutter: var(--line);
+  --vp-c-text-1: var(--ink);
+  --vp-c-text-2: var(--ink-muted);
+  --vp-c-text-3: var(--ink-muted);
+  --vp-c-brand-1: var(--accent);
+  --vp-c-brand-2: var(--accent);
+  --vp-c-brand-3: var(--accent);
+  --vp-c-brand-soft: var(--accent-soft);
+  --vp-c-tip-1: var(--accent);
+  --vp-c-warning-1: var(--warning);
+  --vp-c-danger-1: var(--danger);
+  --vp-font-family-base: var(--font-sans);
+  --vp-font-family-mono: var(--font-mono);
+  --vp-code-block-bg: var(--code-bg);
+  --vp-code-bg: var(--code-bg);
+  --vp-button-brand-bg: var(--accent);
+  --vp-button-brand-text: var(--on-accent);
+  --vp-button-brand-hover-bg: var(--green-400);
+  --vp-home-hero-name-color: var(--accent);
+  --vp-sidebar-bg-color: var(--surface);
+  --vp-nav-bg-color: var(--bg);
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.VPHero .name,
+.VPHero .text {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+.coming {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--warning-line);
+  background: var(--warning-soft);
+  color: var(--warning);
+  vertical-align: middle;
+}
+
+.vp-doc a {
+  color: var(--accent);
+}
+
+.vp-doc :not(pre) > code {
+  background: var(--code-bg);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}

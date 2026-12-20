@@ -1,0 +1,16 @@
+{
+  "name": "credential-vault-docs",
+  "private": true,
+  "type": "module",
+  "description": "Public documentation site for Credential Vault",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs",
+    "test": "node scripts/test.mjs"
+  },
+  "devDependencies": {
+    "js-yaml": "4.1.0",
+    "vitepress": "1.6.4"
+  }
+}
