@@ -62,7 +62,7 @@ Sent when a vault locks. Params may be omitted.
 
 ### ui
 
-`kind` is `open`, `click`, `submit`, `file`, `select`, or `notify`. The result is the next component tree.
+`kind` is `open`, `click`, `submit`, `file`, `select`, `notify`, or `toggle`. The result is the next component tree.
 
 ```json
 {
@@ -116,7 +116,7 @@ The other kinds:
 }
 ```
 
-`open` may carry an id and otherwise has no payload. `submit` values are strings, JSON numbers, or lists of strings. `file` sends the file name and its bytes. `select` sends the selected row ids; `[]` means the selection was cleared. `notify` is sent when a daemon notification arrives: `name` is the daemon method and `values` is that notification’s params object.
+`open` may carry an id and otherwise has no payload. `submit` values are strings, JSON numbers, or lists of strings. `file` sends the file name and its bytes. `select` sends the selected row ids; `[]` means the selection was cleared. `toggle` sends a `switch`'s id and its new state in `on` (`{ "kind": "toggle", "id": "gh-on-mac", "on": false }`); the next tree's `value` says what is true. `notify` is sent when a daemon notification arrives: `name` is the daemon method and `values` is that notification’s params object.
 
 A plugin returns its busy view at once, starts slow work in its daemon, and the daemon notifies when done.
 

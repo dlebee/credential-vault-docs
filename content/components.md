@@ -4,7 +4,7 @@ A plugin screen is a JSON tree. Each node is an object with exactly one key: the
 
 `stack` and `row` are the two exceptions: their value is the children array itself.
 
-Text is never treated as HTML. URLs, where a component has one, must be `https`. There are no toggles or checkboxes; on/off choices use `select`.
+Text is never treated as HTML. URLs, where a component has one, must be `https`. On/off settings use `switch`.
 
 Limits: depth 32, 500 nodes, 16 KiB per string, 1000 table rows. Ids match `^[A-Za-z][A-Za-z0-9._:-]{0,63}$` and are unique in a tree.
 
@@ -419,6 +419,29 @@ Click emits `{ "kind": "click", "id": "ok" }`.
 }
 ```
 
+### switch
+
+An on/off control that acts at once, such as turning an integration on or off. Flipping it sends `toggle` with the new state; the plugin answers with the next tree, whose `value` says what is now true. A switch is never inside a `form`.
+
+| Prop | Type | Required |
+| --- | --- | --- |
+| `id` | id | yes |
+| `label` | string | yes |
+| `value` | boolean | yes. The state to show: `true` is on |
+| `hint` | string | no. A muted line under the label |
+| `disabled` | boolean | no. Shown but cannot be flipped, for example while the provider is signed out |
+
+Flipping it emits `{ "kind": "toggle", "id": "gh-on-mac", "on": false }`.
+
+```json
+{
+  "stack": [
+    { "switch": { "id": "gh-on-mac", "label": "gh on this Mac uses this vault's sign-in", "value": true } },
+    { "switch": { "id": "k8s-azure", "label": "Clusters from Azure CLI", "value": false, "disabled": true, "hint": "Azure CLI is not signed in" } }
+  ]
+}
+```
+
 ## Special
 
 ### deviceCode
@@ -480,6 +503,10 @@ v1 draws a placeholder box labelled with the channel name. Bytes travel on the c
 
 ```json
 { "kind": "select", "id": "clusters", "rows": ["aks-prod"] }
+```
+
+```json
+{ "kind": "toggle", "id": "gh-on-mac", "on": false }
 ```
 
 ## Notes from the frozen set
