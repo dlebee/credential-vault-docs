@@ -56,8 +56,8 @@ export const unlock: Lesson = {
       left: press inside to <b>Unlock</b> or <b>Lock</b>, and the key at the bottom locks every vault. Drag it anywhere;
       right-click hides it; the icon on top opens the app.</p>
       <div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap">
-        ${shot('buddy.png', 'The buddy: a tall pill with the app icon, a dial for prod with time left, a dial for staging showing locked, and a key button.', 'Two vaults: <b>prod</b> open, <b>staging</b> locked.', 110)}
-        ${shot('buddy-reminder.png', 'The buddy with a bubble: prod locks in 2:00, and a Keep open button.', 'Two minutes before it locks.', 300)}
+        ${shot('buddy.png', 'The buddy: a tall pill with the app icon, a dial for prod with time left, a dial for staging showing locked, and a key button.', 'Two vaults: <b>prod</b> open, <b>staging</b> locked.', 90)}
+        ${shot('buddy-reminder.png', 'The buddy with a bubble: prod locks in 2:00, and a Keep open button.', 'Two minutes before it locks: Keep open asks Touch ID.', 280, false)}
       </div>
 
       ${labHTML('lab-unlock', 'Keep open, or let it lock', svg, beats)}
