@@ -191,3 +191,15 @@ th { font: 600 0.75rem var(--mono); text-transform: uppercase; letter-spacing: 0
 .md th, .md td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
 .md pre { overflow-x: auto; }
 .md pre code { background: none; padding: 0; color: inherit; font-size: 0.86em; }
+
+/* colored code in the reference pages (highlight.js classes) */
+pre.hl-code { position: relative; }
+pre.hl-code .lang { position: absolute; top: 6px; right: 10px; font: 500 0.68rem var(--mono); color: #7f8aa3; text-transform: uppercase; letter-spacing: 0.08em; }
+.hljs-attr, .hljs-attribute, .hljs-section { color: #6be6a8; }
+.hljs-string, .hljs-symbol { color: #f2c38b; }
+.hljs-number, .hljs-literal { color: #8fd3ff; }
+.hljs-keyword, .hljs-built_in, .hljs-type { color: #c7a3ff; }
+.hljs-title, .hljs-title.function_ { color: #8fd3ff; }
+.hljs-comment, .hljs-quote { color: #7f8aa3; font-style: italic; }
+.hljs-bullet, .hljs-punctuation, .hljs-meta { color: #a9b3c7; }
+.hljs-variable, .hljs-template-variable { color: #f2b84b; }
