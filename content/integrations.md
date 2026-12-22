@@ -118,7 +118,7 @@ Kubernetes accepts two calls.
 
 `signedIn: false` means "installed but signed out"; Kubernetes shows that next to the provider. `note` says why a signed-in provider lists nothing, for example a token without Kubernetes access.
 
-`v1/kubeconfig` takes `{"id": "<cluster id>"}` and answers with that cluster's kubeconfig. Kubernetes stores it in the vault and adds the cluster's address to the vault's network rules after one Touch ID for all picked clusters.
+`v1/kubeconfig` takes `{"id": "<cluster id>"}` and answers with that cluster's kubeconfig. Kubernetes stores it in the vault and adds the cluster's address to the vault's network rules after one approval for all picked clusters.
 
 Providers today: Azure CLI (AKS), DigitalOcean (DOKS), Linode (LKE).
 
@@ -151,7 +151,7 @@ Providers today:
 | GitHub CLI | every host gh has an account on, usually `github.com` | the active account's token, `basic` |
 | Azure CLI | `dev.azure.com`, `*.visualstudio.com` | an Entra token for Azure DevOps from `az account get-access-token`, `bearer`, with its expiry |
 
-Git declares no hosts of its own. It asks the vault for each concrete host a provider brings with `askHosts`, naming the provider in `via`: one Touch ID, and the Rules tab shows the rule as added by `git` and provided by `azure-cli`, the same way a cluster Kubernetes adds shows the plugin that listed it. A host the vault can already reach, such as `github.com`, which GitHub CLI declares for `gh` itself, does not prompt. A wildcard such as `*.visualstudio.com` cannot be asked; add your concrete host on Git's Hosts tab. `v1/git-hosts` answers with those hosts even while signed out (`signedIn: false`), so git is routed to the vault and told which plugin to sign in with. When a provider is added to or removed from the vault, Git notices and rewrites git's config for the new hosts.
+Git declares no hosts of its own. It asks the vault for each concrete host a provider brings with `askHosts`, naming the provider in `via`: one approval, and the Rules tab shows the rule as added by `git` and provided by `azure-cli`, the same way a cluster Kubernetes adds shows the plugin that listed it. A host the vault can already reach, such as `github.com`, which GitHub CLI declares for `gh` itself, does not prompt. A wildcard such as `*.visualstudio.com` cannot be asked; add your concrete host on Git's Hosts tab. `v1/git-hosts` answers with those hosts even while signed out (`signedIn: false`), so git is routed to the vault and told which plugin to sign in with. When a provider is added to or removed from the vault, Git notices and rewrites git's config for the new hosts.
 
 A GitLab plugin would provide the same two calls for `gitlab.com` or a self-hosted GitLab, and declare that host. Git would list it with no change.
 

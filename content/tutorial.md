@@ -684,7 +684,7 @@ The app passes each vault’s copy; the plugin concatenates them in vault-name o
 
 ### Add helper
 
-**Add helper** calls `addTool` for the optional tool named in the manifest. The app asks Touch ID, then installs the tool. From `wasm/main.go`:
+**Add helper** calls `addTool` for the optional tool named in the manifest. The app asks for your approval, then installs the tool. From `wasm/main.go`:
 
 ```go
 func addTool() error {

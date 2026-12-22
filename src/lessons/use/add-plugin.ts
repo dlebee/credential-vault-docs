@@ -2,7 +2,7 @@ import type { Lesson } from '../types.ts'
 import { labHTML, runLab, on, cls, text, type Beat } from '../../ui/lab.ts'
 import { shot } from '../../ui/shot.ts'
 
-const svg = `<svg class="viz" viewBox="0 0 720 220" role="img" aria-label="Adding a plugin: the app downloads its tools on the Mac and checks them against their checksums, then asks Touch ID, then copies them into the vault and starts the plugin.">
+const svg = `<svg class="viz" viewBox="0 0 720 220" role="img" aria-label="Adding a plugin: the app downloads its tools on the Mac and checks them against their checksums, then asks for your approval, then copies them into the vault and starts the plugin.">
   <g class="box on" id="gh"><rect x="14" y="70" width="140" height="80" rx="12"/></g>
   <text x="84" y="104" text-anchor="middle" class="label">GitHub release</text>
   <text x="84" y="124" text-anchor="middle" class="tiny">plugin + SHA256SUMS</text>
@@ -25,7 +25,7 @@ const beats: Beat[] = [
   { say: 'Pick a vault and press Add with Touch ID. Downloads start first, on the Mac.', draw: (s) => {
       on(s, '#w1'); cls(s, '#bar', 'warn', 'ghost'); text(s, '#dl', 'Downloading gh · 12 MB of 14 MB')
     }, hold: 2200 },
-  { say: 'Each file is checked against the release’s SHA256SUMS. Then, and only then, Touch ID.', draw: (s) => {
+  { say: 'Each file is checked against the release’s SHA256SUMS. Then, and only then, you are asked.', draw: (s) => {
       cls(s, '#bar', 'on', 'warn'); text(s, '#dl', 'Downloads done and checked'); on(s, '#w2'); cls(s, '#touch', 'warn', 'ghost')
     }, hold: 2400 },
   { say: 'After your touch, the tools go into the vault and the plugin starts.', draw: (s) => {
@@ -52,22 +52,23 @@ export const addPlugin: Lesson = {
       <p><b>Add to a vault…</b> opens a page that says, before anything happens:</p>
       <div class="table"><table>
         <tr><th>Section</th><th>Tells you</th></tr>
-        <tr><td>Which vault</td><td>Where it goes. A locked vault is unlocked as part of the same touch</td></tr>
-        <tr><td>Internet it may reach</td><td>Every host, and why: <i>the plugin needs it</i>. Some plugins may ask for more later, always with Touch ID</td></tr>
+        <tr><td>Which vault</td><td>Where it goes. A locked vault is unlocked as part of the same approval</td></tr>
+        <tr><td>Internet it may reach</td><td>Every host, and why: <i>the plugin needs it</i>. Some plugins may ask for more later, always with your approval</td></tr>
         <tr><td>What it brings</td><td>Its tools with their versions, optional tools, and the programs it runs in the vault</td></tr>
         <tr><td>Files it makes on your Mac</td><td>Each stand-in file, under <code>~/.cv/exports</code></td></tr>
       </table></div>
 
       <h2 id="add"><span class="step">3</span>Add it</h2>
-      ${labHTML('lab-add', 'Download, check, then Touch ID', svg, beats)}
+      ${labHTML('lab-add', 'Download, check, then your approval', svg, beats)}
 
       <div class="callout ok"><strong class="t">What just happened</strong>
-      <p>Slow downloads happened before you were asked, so the touch is quick. The Touch ID prompt named the plugin and
+      <p>Slow downloads happened before you were asked, so approving is quick. The prompt named the plugin and
       the vault. The app then opened the plugin’s tab in that vault.</p></div>
 
       <h2 id="later"><span class="step">4</span>Update or remove</h2>
-      <p>Each plugin tab has <b>Update</b> and <b>Remove</b>, both with Touch ID. An update that wants new hosts or tools
-      lists them first. Removing a plugin removes its tools, sign-ins, files and rules from that vault; a cloud plugin
+      <p>Each plugin tab has <b>Update</b> and <b>Remove</b>, both with your approval. An update that wants new hosts or
+      tools lists them first. The catalog’s <b>Updates and development</b> section sets how often the app checks, and
+      whether updates that ask for nothing new install by themselves. Removing a plugin removes its tools, sign-ins, files and rules from that vault; a cloud plugin
       signs out first.</p>
 
       <div class="callout warn"><strong class="t">Rules stay vault-wide</strong>

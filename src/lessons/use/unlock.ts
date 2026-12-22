@@ -30,7 +30,7 @@ const beats: Beat[] = [
       cls(s, '#dial', 'on', 'warn'); text(s, '#left', '14:59'); text(s, '#dial-t', 'Lock')
       cls(s, '#bubble', 'ghost', 'warn'); cls(s, '#b1, #keep, #b2', 'hide')
     }, hold: 2200 },
-  { say: 'Let it run out, or press Lock: no Touch ID needed to lock. Everything stops.', draw: (s) => {
+  { say: 'Let it run out, or press Lock: no approval needed to lock. Everything stops.', draw: (s) => {
       cls(s, '#vm', 'bad', 'on'); text(s, '#vm-1', 'plugins stopped'); text(s, '#vm-2', 'channels refuse')
       text(s, '#phase', 'locked'); text(s, '#left', 'locked'); text(s, '#dial-t', 'Unlock'); cls(s, '#dial', '', 'on')
     }, hold: 2600 },
@@ -47,7 +47,9 @@ export const unlock: Lesson = {
       it ends, and locks every vault when your Mac sleeps.</p>
 
       <h2 id="unlock"><span class="step">1</span>Unlock</h2>
-      <p>A locked vault shows a big fingerprint button: <b>Unlock with Touch ID</b>. You can also unlock from
+      <p>A locked vault shows one big button: <b>Unlock with Touch ID</b>, or your own
+      <a href="#/use/unlock-methods">default method</a>. With more than one method, <b>Use another method</b> sits below it.
+      You can also unlock from
       <b>All vaults</b>, the buddy, or the menu bar. The vault’s status then reads <i>open · 14:59 left</i>.</p>
       ${shot('vault-locked.png', 'A locked vault named work: a large fingerprint button labelled Unlock with Touch ID, and the text work is locked.', 'A locked vault. Its plugins, tools and rules are sealed until you unlock it.')}
 
@@ -57,13 +59,13 @@ export const unlock: Lesson = {
       right-click hides it; the icon on top opens the app.</p>
       <div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap">
         ${shot('buddy.png', 'The buddy: a tall pill with the app icon, a dial for prod with time left, a dial for staging showing locked, and a key button.', 'Two vaults: <b>prod</b> open, <b>staging</b> locked.', 90)}
-        ${shot('buddy-reminder.png', 'The buddy with a bubble: prod locks in 2:00, and a Keep open button.', 'Two minutes before it locks: Keep open asks Touch ID.', 280, false)}
+        ${shot('buddy-reminder.png', 'The buddy with a bubble: prod locks in 2:00, and a Keep open button.', 'Two minutes before it locks. Keep open asks for your approval.', 280, false)}
       </div>
 
       ${labHTML('lab-unlock', 'Keep open, or let it lock', svg, beats)}
 
       <div class="callout ok"><strong class="t">What just happened</strong>
-      <p>Opening needs your touch; closing never does. When a vault locks, its plugins stop, its channels refuse
+      <p>Opening needs your approval; closing never does. When a vault locks, its plugins stop, its channels refuse
       connections and its VM stops. The files on your Mac stay, but they point at ports that now refuse.</p></div>
 
       <h2 id="settings"><span class="step">3</span>Make it yours</h2>
@@ -74,7 +76,7 @@ export const unlock: Lesson = {
       </table></div>
 
       <div class="callout warn"><strong class="t">An AI app asking to unlock</strong>
-      <p>A paired AI app can ask to open a vault. You still decide: Touch ID shows the app’s name and its reason. See
+      <p>A paired AI app can ask to open a vault. You still decide: the prompt shows the app’s name and its reason. See
       <a href="#/use/ai">AI tools</a>.</p></div>
 
       <p>Your vault is empty so far. Next, add a plugin.</p>`

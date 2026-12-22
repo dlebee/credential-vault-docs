@@ -84,8 +84,8 @@ const beats: Beat[] = [
     hold: 2600,
   },
   {
-    say: 'Both match: you’re set up. A wrong word starts over with new words.',
-    draw: (s) => text(s, '#phase', '✓ set up'),
+    say: 'Both match. Next you choose how to unlock. A wrong word starts over with new words.',
+    draw: (s) => text(s, '#phase', '✓ checked'),
     hold: 2600,
   },
 ]
@@ -98,13 +98,13 @@ export const recoveryCode: Lesson = {
       <span class="eyebrow">Use · Start</span>
       <h1>Back up your <span class="grad">recovery code</span></h1>
       <p class="lead">The first time you open the app, it makes one <strong>recovery code</strong>: 12 words. They bring
-      back every vault if Touch ID can no longer open them. Do this step properly. It takes two minutes.</p>
+      back every vault if Touch ID stops opening them. Do this step properly. It takes two minutes.</p>
       <p><span class="who">done by <b>you</b> · once per Mac</span></p>
 
       <h2 id="why"><span class="step">1</span>What the words do</h2>
-      <p>Normally Touch ID opens your vaults: the key sits in this Mac’s Secure Enclave. On a new Mac, or after Touch ID
-      is reset, that key is gone. The 12 words are the only other way in, so they open your vaults <em>without</em> Touch
-      ID. Treat them like the keys to every vault at once.</p>
+      <p>Normally one of your <a href="#/use/unlock-methods">unlock methods</a> opens your vaults. Touch ID’s key sits in
+      this Mac’s Secure Enclave: on a new Mac, or after your fingerprints change, that key is gone. The 12 words replace
+      it, so they open your vaults <em>without</em> any of your methods. Treat them like the keys to every vault at once.</p>
       ${shot('setup-welcome.png', 'The app’s first screen: Keep your CLI logins sealed, with Get started and Recover vaults buttons.', 'The first screen. <b>Get started</b> makes your code; <b>Recover vaults…</b> is for bringing vaults back on a new Mac.')}
 
       <h2 id="write"><span class="step">2</span>Write them down</h2>
@@ -130,17 +130,17 @@ export const recoveryCode: Lesson = {
 
       <h2 id="check"><span class="step">4</span>Check your backup</h2>
       <p><b>Continue</b> leads to <i>Check your backup</i>: type the two words it asks for, by position, from your copy.
-      A wrong answer starts over with new words, so nothing half-saved is left. After <b>Confirm</b>, the page says
-      <i>You’re set up</i>, and <b>Open Vaults</b> takes you to your first vault.</p>
+      A wrong answer starts over with new words, so nothing half-saved is left. After <b>Confirm</b>, the page asks you
+      to <i>Choose how to unlock</i>. Nothing is saved until you have set up a method: the code waits 15 minutes for it.</p>
 
       <h2 id="later"><span class="step">5</span>Later</h2>
       <div class="table"><table>
         <tr><th>You want to</th><th>Where</th></tr>
-        <tr><td>See the words again</td><td>You can’t. Make a new code instead: Settings → Recovery → <b>Make a new code…</b> (asks Touch ID, retires the old one)</td></tr>
+        <tr><td>See the words again</td><td>You can’t. Make a new code instead: Settings → Recovery → <b>Make a new code…</b> (asks for your approval, retires the old one)</td></tr>
         <tr><td>Open your vaults on a new Mac</td><td><a href="#/use/recover">Recover your vaults</a></td></tr>
       </table></div>
 
-      <p>Your code is safe. Next, make your first vault.</p>`
+      <p>Your code is safe. Next, choose how to unlock.</p>`
     return runLab(root, 'lab-recovery', beats)
   },
 }

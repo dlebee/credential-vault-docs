@@ -18,6 +18,7 @@ The manifest is `cvplugin.yaml`. The app accepts a strict subset of YAML: one do
 | `path` | no | Folder when several plugins share a repository, such as `plugins/kubernetes` |
 | `description` | no | One line for the catalog and the prompt |
 | `license` | no | One SPDX identifier, such as `Apache-2.0` |
+| `minApp` | no | Oldest Credential Vault this release works with, such as `"0.9.0"`. See below |
 | `assets` | yes | SHA-256 of every other release file |
 | `tools` | no | Tools to install in the vault |
 | `daemons` | no | Programs the supervisor runs in the vault |
@@ -27,6 +28,8 @@ The manifest is `cvplugin.yaml`. The app accepts a strict subset of YAML: one do
 | `integrations` | no | Calls this plugin accepts from, or provides to, other plugins in the vault |
 
 `vault` and `plugin` cannot be declared as variables. They are built in.
+
+Set `minApp` only when the release needs something new from the app. An older app refuses to install the release, or update to it, and asks to update Credential Vault first. Apps before 0.9.0 do not know the field and refuse the manifest as an unknown key. Development builds skip the check.
 
 ## Example
 
@@ -163,7 +166,7 @@ networkRules:
 | Field | Meaning |
 | --- | --- |
 | `static` | `host:port` list approved at install. Placeholders may sit in the host, the port, or both |
-| `dynamic` | `true` if the plugin may ask for more hosts later, one at a time with Touch ID. Default `false` |
+| `dynamic` | `true` if the plugin may ask for more hosts later, with the user’s approval. Default `false` |
 
 A host is a DNS name that contains a dot, `localhost`, or `*.domain` where `domain` itself contains a dot. A bare `*`, a wildcard of one label (`*.com`), a single-label name other than `localhost`, and an IP address are refused.
 
@@ -195,7 +198,7 @@ variables:
 | `custom` | You may type a value that is not in `choices` |
 | `pattern` | Go regular expression on `text` and `number` only. Unanchored unless you write `^` and `$` |
 
-A variable needs `choices` or `custom: true`. Only you change a value. Each change shows the exact rules it adds or removes, and needs Touch ID.
+A variable needs `choices` or `custom: true`. Only you change a value. Each change shows the exact rules it adds or removes, and needs your approval.
 
 `host` is a host name or `*.domain`, never a bare `*` or a whole top-level domain. A value substituted into an export must be a single path segment.
 

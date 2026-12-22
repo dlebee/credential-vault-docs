@@ -26,7 +26,7 @@ export const shell: Lesson = {
       in that vault, which is why it is off until you turn it on.</p>
 
       <h2 id="on"><span class="step">1</span>Turn shells on</h2>
-      <p>On the vault’s <b>Settings</b> tab, switch on <b>Shells</b>. Touch ID says <i>A shell can use every sign-in in
+      <p>On the vault’s <b>Settings</b> tab, switch on <b>Shells</b>. The prompt says <i>A shell can use every sign-in in
       it</i>. A <b>Shells</b> tab appears; <b>+ New shell</b> opens one (up to 8). The first one takes a moment: it installs
       bash and the usual tools in the vault.</p>
 
@@ -37,7 +37,7 @@ export const shell: Lesson = {
       <p>You ran the real CLIs where the logins live. Nothing you type there touches your Mac’s home folder.</p></div>
 
       <h2 id="terminal"><span class="step">3</span>From your own Terminal</h2>
-      <p>The app’s helper <code>cv</code> opens the same shell in Terminal, with Touch ID:</p>
+      <p>The app’s helper <code>cv</code> opens the same shell in Terminal, after your approval:</p>
       <pre>cv shell work</pre>
       <p>The helper is inside the app, at <code>Credential Vault.app/Contents/MacOS/cv</code>.</p>
 

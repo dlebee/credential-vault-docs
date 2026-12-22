@@ -410,6 +410,9 @@ Choosing a file emits `{ "kind": "file", "id": "import", "name": "kubeconfig", "
 | `id` | id | yes |
 | `label` | string | yes |
 | `needs` | table id | no. The table must exist and have `select` `single` or `many`. The button stays disabled until that table has a selection. |
+| `approval` | boolean | no. `true` marks a button whose click asks the user to approve something. The app adds “with Touch ID”, or whichever unlock method it will ask, to the label. |
+
+Never name an unlock method in a label yourself: a plugin can’t know which one the user has. `approval` needs Credential Vault 0.9.0, so set `minApp: "0.9.0"` when you use it.
 
 Click emits `{ "kind": "click", "id": "ok" }`.
 

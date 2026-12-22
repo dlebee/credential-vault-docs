@@ -23,7 +23,7 @@ const svg = `<svg class="viz" viewBox="0 0 720 210" role="img" aria-label="Every
 const beats: Beat[] = [
   { say: 'A plugin connects to a host on the list: allowed, and counted on Activity.', draw: (s) => { on(s, '#w1', '#ok'); cls(s, '#good', 'on', 'ghost') }, hold: 2200 },
   { say: 'Any other host is refused. Activity lists the refusal and which plugin tried.', draw: (s) => { on(s, '#no'); cls(s, '#bad', 'bad', 'ghost') }, hold: 2400 },
-  { say: 'Block a rule to refuse it for good. Unblocking asks Touch ID.', draw: (s) => text(s, '#bad-t', 'blocked'), hold: 2400 },
+  { say: 'Block a rule to refuse it for good. Unblocking asks for your approval.', draw: (s) => text(s, '#bad-t', 'blocked'), hold: 2400 },
 ]
 
 export const rules: Lesson = {
@@ -34,20 +34,20 @@ export const rules: Lesson = {
       <span class="eyebrow">Use · Everyday</span>
       <h1>Rules and <span class="grad">activity</span></h1>
       <p class="lead">A vault can reach only the internet hosts on its <strong>rules</strong>. Plugins bring their own
-      hosts; anything new is asked with Touch ID. The Activity tab shows what actually happened.</p>
+      hosts; anything new needs your approval. The Activity tab shows what actually happened.</p>
 
       ${labHTML('lab-rules', 'Allowed, refused, blocked', svg, beats)}
 
       <h2 id="rules"><span class="step">1</span>The Rules tab</h2>
-      ${shot('rules.png', 'The Rules tab: a sortable table of hosts with For, Kind and Added, and a legend for fixed, your value, asked and blocked.', 'Click a column to sort; click again to reverse.')}
+      ${shot('rules.png', 'The Rules tab: a sortable table of hosts with Added by, Provided by, Kind and Added, and a legend for fixed, your value, asked and blocked.', 'Click a column to sort; click again to reverse.')}
       <div class="table"><table>
         <tr><th>Kind</th><th>Means</th></tr>
         <tr><td>fixed</td><td>The plugin’s own host, approved when you added it</td></tr>
-        <tr><td>asked</td><td>Approved one at a time with Touch ID, such as a cluster address</td></tr>
-        <tr><td>blocked</td><td>Refused, and never asked about again. Unblocking asks Touch ID</td></tr>
+        <tr><td>asked</td><td>Approved by you later, such as a cluster address</td></tr>
+        <tr><td>blocked</td><td>Refused, and never asked about again. Unblocking asks for your approval</td></tr>
       </table></div>
-      <p>The <b>For</b> column names the plugin a rule is for, and <i>via</i> the plugin that listed it: a cluster that
-      Kubernetes added from Azure CLI reads <i>kubernetes · via azure-cli</i>.</p>
+      <p><b>Added by</b> names the plugin a rule is for, and <b>Provided by</b> the plugin that listed it: a cluster that
+      Kubernetes added from Azure CLI shows <i>kubernetes</i> and <i>azure-cli</i>.</p>
 
       <div class="callout warn"><strong class="t">Rules belong to the vault</strong>
       <p>Plugins define rules, but the vault applies them to every plugin in it. A rule can’t be removed, only blocked;

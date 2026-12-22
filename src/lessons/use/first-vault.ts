@@ -49,7 +49,7 @@ export const firstVault: Lesson = {
       <h1>Your first <span class="grad">vault</span></h1>
       <p class="lead">A <strong>vault</strong> holds the logins for one part of your work: one for your job, one for a
       side project. Each has its own encrypted disk, plugins and rules, and opens on its own.</p>
-      <p><span class="who">done by <b>you</b> · Touch ID twice</span></p>
+      <p><span class="who">done by <b>you</b> · two approvals</span></p>
 
       <h2 id="create"><span class="step">1</span>Create it</h2>
       <p>After setup, press <b>Open Vaults</b>, then <b>Create your first vault</b> (or <b>+ New vault</b>). The dialog has
@@ -60,14 +60,14 @@ export const firstVault: Lesson = {
       ${labHTML('lab-vault', 'From a name to an open vault', svg, beats)}
 
       <div class="callout ok"><strong class="t">What just happened</strong>
-      <p>The app made the vault’s disk and sealed its key so only Touch ID (or your recovery code) can open it. Then one
-      touch started it. Nothing is in it yet: plugins come next.</p></div>
+      <p>The app made the vault’s disk and sealed its key so only your unlock methods (or your recovery code) can open
+      it. Then one touch started it. Nothing is in it yet: plugins come next.</p></div>
 
       <h2 id="settings"><span class="step">2</span>Its settings</h2>
       <p>A new vault opens for 15 minutes, with 2 GB of memory and 2 CPUs. Change these on the vault’s <b>Settings</b>
       tab:</p>
       <div class="table"><table>
-        <tr><th>Setting</th><th>Choices</th><th>Touch ID?</th></tr>
+        <tr><th>Setting</th><th>Choices</th><th>Asks for approval?</th></tr>
         <tr><td>Unlock for</td><td>1, 2, 3, 4, 5, 7, 10, 15, 20, 25 or 30 minutes, 1 hour, 1 hour 30, 2 hours</td><td>Yes</td></tr>
         <tr><td>Memory, CPUs</td><td>1, 2 or 4 GB · 1, 2 or 4 CPUs, from the next unlock</td><td>No</td></tr>
         <tr><td>Shells</td><td>A terminal inside the vault, with every plugin’s tools. Off at first</td><td>To turn on</td></tr>
@@ -76,7 +76,7 @@ export const firstVault: Lesson = {
       ${shot('vault-settings.png', 'A vault Settings tab with display name, Unlock for, Memory, CPUs, Shells and Destroy.', 'A vault’s <b>Settings</b> tab.')}
 
       <div class="callout warn"><strong class="t">Short is safer</strong>
-      <p>The window is how long your logins are usable after one touch. Pick the shortest that doesn’t get in your way;
+      <p>The window is how long your logins are usable after one unlock. Pick the shortest that doesn’t get in your way;
       <b>Keep open</b> adds more when you need it. Settings → General → <i>Longest a vault may stay open</i> caps every
       vault (8 hours at first).</p></div>
 

@@ -226,7 +226,7 @@ The grant applies to the asking plugin as a whole, so every daemon of that plugi
 
 ### addTool
 
-`tool` is an optional tool named in the plugin manifest. The app asks Touch ID, resolves the tool, pushes it into the open vault, and records it.
+`tool` is an optional tool named in the plugin manifest. The app asks for the user’s approval, resolves the tool, pushes it into the open vault, and records it.
 
 ```json
 {

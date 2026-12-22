@@ -1,7 +1,7 @@
 import type { Lesson } from '../types.ts'
 import { labHTML, runLab, on, off, cls, text, type Beat } from '../../ui/lab.ts'
 
-const svg = `<svg class="viz" viewBox="0 0 720 240" role="img" aria-label="kubectl on your Mac reads a stand-in kubeconfig that points at a local channel. While the vault is locked the channel refuses. After Touch ID the vault opens and the request reaches the cluster with the real credentials, which stay inside the vault.">
+const svg = `<svg class="viz" viewBox="0 0 720 240" role="img" aria-label="kubectl on your Mac reads a stand-in kubeconfig that points at a local channel. While the vault is locked the channel refuses. After you unlock it, the vault opens and the request reaches the cluster with the real credentials, which stay inside the vault.">
   <g class="box on" id="mac"><rect x="14" y="70" width="150" height="90" rx="12"/></g>
   <text x="89" y="104" text-anchor="middle" class="label">your Mac</text>
   <text x="89" y="124" text-anchor="middle" class="sub">kubectl · git · gh</text>
@@ -37,7 +37,7 @@ const beats: Beat[] = [
     hold: 1800,
   },
   {
-    say: 'You unlock it with Touch ID. The vault starts, for the time you chose.',
+    say: 'You unlock it, with Touch ID for example. The vault starts, for the time you chose.',
     draw: (s) => {
       cls(s, '#vault', 'on', 'bad')
       text(s, '#phase', 'open · 15:00 left')
@@ -75,11 +75,11 @@ export const what: Lesson = {
       <h1>Your logins, <span class="grad">sealed</span></h1>
       <p class="lead">Cloud CLIs, kubectl and git keep their logins in files in your home folder, where any program running
       as you can read them. Credential Vault moves those logins into <strong>vaults</strong>: small encrypted Linux VMs on
-      your Mac that open only with Touch ID.</p>
+      your Mac that open only with one of your <a href="#/use/unlock-methods">unlock methods</a>.</p>
 
       <h2 id="idea"><span class="step">1</span>The idea</h2>
       <div class="cards">
-        <div class="card"><span class="tag">Vault</span><h4>A locked VM</h4><p>Its own encrypted disk, tools and sign-ins. Closed until you touch the sensor, then open for a few minutes.</p></div>
+        <div class="card"><span class="tag">Vault</span><h4>A locked VM</h4><p>Its own encrypted disk, tools and sign-ins. Closed until you unlock it, then open for a few minutes.</p></div>
         <div class="card"><span class="tag">Plugin</span><h4>One tool each</h4><p>GitHub CLI, Git, Kubernetes, Azure CLI, DigitalOcean, Linode. You add the ones you use.</p></div>
         <div class="card"><span class="tag">Stand-in</span><h4>Your usual commands</h4><p>On the Mac, gh, git and kubectl keep working as before. They hold no secret: the vault adds it.</p></div>
       </div>
@@ -88,14 +88,14 @@ export const what: Lesson = {
 
       <div class="callout ok"><strong class="t">What just happened</strong>
       <p>The kubeconfig on your Mac never held a token. While the vault was locked, there was nothing to steal and nothing
-      to reach. Touch ID opened it for a set time, and then it locked again.</p></div>
+      to reach. You opened it for a set time, and then it locked again.</p></div>
 
       <h2 id="parts"><span class="step">2</span>What you will do</h2>
-      <p>Install the app, back up your recovery code, make a vault, and add the plugins you need. Every step asks for
-      Touch ID when it opens something, and every step lands in the vault’s audit log.</p>
+      <p>Install the app, back up your recovery code, choose how to unlock, make a vault, and add the plugins you need. Every step asks for
+      your approval when it opens something, and every step lands in the vault’s audit log.</p>
 
       <div class="callout warn"><strong class="t">Early software</strong>
-      <p>Credential Vault is a rewrite in progress. It has not had an outside security review yet. Try it, but keep a way
+      <p>Credential Vault is new. It has not had an outside security review yet. Try it, but keep a way
       back to your logins.</p></div>
 
       <p>New here? <a href="#/use/install">Install the app</a>, then back up your recovery code.</p>`

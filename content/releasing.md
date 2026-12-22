@@ -54,13 +54,13 @@ Install reads one release. The Mac downloads `cvplugin.yaml` from the chosen tag
 
 The vault never gets `github.com` as a host. Downloads stay on the Mac. Files are pushed into the vault.
 
-Update compares releases. Same crossings: one Touch ID to update. More crossings: the prompt shows only what is new. Cancelling keeps the old version.
+Update compares releases. Same crossings: one approval to update. More crossings: the prompt shows only what is new. Cancelling keeps the old version.
 
-An update that asks for nothing new still needs Touch ID unless quiet updates are on. A new host, tool, daemon, channel, or export, or dynamic rules turning on, always prompts.
+An update that asks for nothing new still needs approval unless quiet updates are on. A new host, tool, daemon, channel, or export, or dynamic rules turning on, always prompts.
 
 ## First-party plugins
 
-The six shipped plugins live in folders of the app repository, but each has its own manifest, `plugin.wasm`, and daemons, built and released by its own tag. They install through the same download, check, and Touch ID path as anyone else’s plugin.
+The six shipped plugins live in folders of the app repository, but each has its own manifest, `plugin.wasm`, and daemons, built and released by its own tag. They install through the same download, check, and approval path as anyone else’s plugin.
 
 The app’s official list is a shortcut to find them, not a bundle. Any other repository can still be pasted in.
 

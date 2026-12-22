@@ -70,10 +70,10 @@ export const github: Lesson = {
 
       <h2 id="sign-in"><span class="step">1</span>Sign in</h2>
       ${labHTML('lab-gh-sign', 'A device code, approved in your browser', signSvg, signBeats)}
-      ${shot('gh.png', 'The GitHub CLI tab signed in: an accounts table with login, scopes and state, and buttons Use this one, Sign out, Sign in to another account, Refresh.', 'Signed in. You can add more accounts and choose the active one.')}
+      ${shot('gh.png', 'The GitHub CLI tab signed in: an accounts table with login, scopes and state, and buttons Use this one, Sign out, Sign in to another account, Refresh, and the gh in Terminal switch.', 'Signed in. You can add more accounts and choose the active one.')}
 
       <h2 id="gh"><span class="step">2</span>Use gh in Terminal</h2>
-      <p>There is nothing to set up. When exactly one open vault has GitHub CLI, the app points <code>gh</code> on your
+      <p>There is nothing to set up: the switch <b>gh in Terminal uses <i>vault</i>’s sign-in</b> is on at first. When exactly one open vault has GitHub CLI, the app points <code>gh</code> on your
       Mac at it, and puts your own <code>gh</code> setup back when the vault locks.</p>
       ${labHTML('lab-gh', 'gh follows the open vault', ghSvg, ghBeats)}
 

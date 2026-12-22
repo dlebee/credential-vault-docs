@@ -9,8 +9,8 @@ export const home: Lesson = {
       <div class="hero">
         <span class="eyebrow" style="color:var(--mint)">Credential Vault docs</span>
         <h1>Your CLI logins, <span class="grad">sealed</span> on your Mac</h1>
-        <p class="lead">Credential Vault keeps cloud, cluster and git logins in small encrypted VMs that open only with
-        Touch ID. gh, git and kubectl keep working as before. Every page here is short: a picture that moves, the real
+        <p class="lead">Credential Vault keeps cloud, cluster and git logins in small encrypted VMs that open only when
+        you say so, with Touch ID, your Mac password or a security key. gh, git and kubectl keep working as before. Every page here is short: a picture that moves, the real
         screens, and the commands to try.</p>
       </div>
 
@@ -24,8 +24,8 @@ export const home: Lesson = {
       </div>
 
       <div class="callout warn"><strong class="t">Start with the recovery code</strong>
-      <p>The first time the app opens, it gives you 12 words. They are the only way back into your vaults if Touch ID
-      can’t open them. <a href="#/use/recovery-code">Back them up properly</a> before anything else.</p></div>
+      <p>The first time the app opens, it gives you 12 words. They are the way back into your vaults if Touch ID
+      stops opening them. <a href="#/use/recovery-code">Back them up properly</a> before anything else.</p></div>
 
       <div class="callout"><strong class="t">How to read a lesson</strong>
       <p>Each lesson has a <strong>WATCH</strong> panel: the picture and the terminal move together, and every command has a

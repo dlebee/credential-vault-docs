@@ -55,10 +55,11 @@ export const cloud: Lesson = {
 
       ${shot('linode.png', 'The Linode tab signed in as lab@example.com with an account table and a Kubernetes clusters table.', 'Linode, signed in. It reaches only api.linode.com.')}
 
-      <div class="callout warn"><strong class="t">Creating the token in a throwaway browser</strong>
-      <p>If the throwaway browser is installed, <b>Create one in a throwaway browser</b> opens a separate browser box
-      that keeps nothing. Sign in there, create the token, paste it in the bar at the top and press <b>Send to vault</b>.
-      The box closes by itself.</p></div>
+      <div class="callout warn"><strong class="t">Signing in from a throwaway browser</strong>
+      <p>Next to a device code, <b>Open in a throwaway browser</b> opens a separate browser box that keeps nothing and is
+      erased when it closes. The first time, the app downloads it, about 1 GB.</p>
+      <p>Once you have it, DigitalOcean and Linode also show <b>Create one in a throwaway browser</b>. Sign in there,
+      create the token, paste it in the bar at the top and press <b>Send to vault</b>. The box closes by itself.</p></div>
 
       <p>Next: a terminal inside the vault.</p>`
     return runLab(root, 'lab-token', beats)

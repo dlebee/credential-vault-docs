@@ -2,7 +2,7 @@ import type { Lesson } from '../types.ts'
 import { labHTML, runLab, on, cls, text, type Beat } from '../../ui/lab.ts'
 import { shot } from '../../ui/shot.ts'
 
-const svg = `<svg class="viz" viewBox="0 0 720 200" role="img" aria-label="A paired AI app can see vault names and ask to unlock one. Touch ID shows the app's name and its reason. The app never receives credentials; it uses your normal tools while the vault is open.">
+const svg = `<svg class="viz" viewBox="0 0 720 200" role="img" aria-label="A paired AI app can see vault names and ask to unlock one. The prompt shows the app's name and its reason. The app never receives credentials; it uses your normal tools while the vault is open.">
   <g class="box on" id="ai"><rect x="14" y="60" width="160" height="80" rx="12"/></g>
   <text x="94" y="94" text-anchor="middle" class="label">Claude Code</text>
   <text x="94" y="116" text-anchor="middle" class="tiny">paired</text>
@@ -20,7 +20,7 @@ const svg = `<svg class="viz" viewBox="0 0 720 200" role="img" aria-label="A pai
 
 const beats: Beat[] = [
   { say: 'The paired app asks to unlock a vault, with a short reason.', draw: (s) => { on(s, '#w1'); cls(s, '#touch', 'warn', 'ghost') }, hold: 2400 },
-  { say: 'Touch ID shows its name and reason. You decide.', draw: (s) => cls(s, '#touch', 'on', 'warn'), hold: 2000 },
+  { say: 'The prompt shows its name and reason. You decide.', draw: (s) => cls(s, '#touch', 'on', 'warn'), hold: 2000 },
   { say: 'The vault opens. The app uses your usual tools; it never sees a token.', draw: (s) => { on(s, '#w2'); cls(s, '#vault', 'on', 'ghost'); text(s, '#phase', 'open') }, hold: 2600 },
 ]
 
@@ -35,23 +35,23 @@ export const ai: Lesson = {
       and ask you to unlock one. It never gets credentials, tokens or command output from the vault.</p>
 
       <h2 id="on"><span class="step">1</span>Turn MCP on</h2>
-      <p>Settings → <b>MCP</b> → <b>General</b>: switch MCP on (Touch ID). <i>Let paired apps see vault names</i>
+      <p>Settings → <b>MCP</b> → <b>General</b>: switch MCP on, and approve. <i>Let paired apps see vault names</i>
       decides whether they see names or only open and locked.</p>
 
       <h2 id="pair"><span class="step">2</span>Pair an app</h2>
-      ${shot('mcp.png', 'Settings, MCP, Paired apps: a Claude Desktop row with Install Claude Desktop extension, Pair a new app, and paired apps with Install Claude Code extension, Reveal code and Unpair.', 'Paired apps. The name you give appears in every unlock prompt it causes.')}
+      ${shot('mcp.png', 'Settings, MCP, Paired apps: Pair a new app with a Pair an app button, and no paired apps yet.', 'Before the first pairing. The name you give appears in every unlock prompt it causes.')}
       <div class="table"><table>
         <tr><th>App</th><th>Do this</th></tr>
         <tr><td>Claude Code</td><td><b>Pair an app…</b> named Claude Code, then <b>Install Claude Code extension</b> on its row. New Claude Code sessions use it; in an open one, run <code>/mcp</code></td></tr>
-        <tr><td>Claude Desktop</td><td><b>Install Claude Desktop extension</b>. It pairs itself (Touch ID the first time), then Claude asks you to confirm</td></tr>
-        <tr><td>Other apps</td><td><b>Pair an app…</b>, then <b>Reveal code…</b> (Touch ID) and paste the code into the app</td></tr>
+        <tr><td>Claude Desktop</td><td><b>Install Claude Desktop extension</b>. It pairs itself (with your approval the first time), then Claude asks you to confirm</td></tr>
+        <tr><td>Other apps</td><td><b>Pair an app…</b>, then <b>Reveal code…</b>, approve, and paste the code into the app</td></tr>
       </table></div>
 
       <h2 id="ask"><span class="step">3</span>When it asks</h2>
       ${labHTML('lab-ai', 'An unlock an AI app asked for', svg, beats)}
 
       <div class="callout ok"><strong class="t">What just happened</strong>
-      <p>The app could only ask. Your touch opened the vault, the prompt said who asked and why, and the audit log
+      <p>The app could only ask. Your approval opened the vault, the prompt said who asked and why, and the audit log
       recorded it. The extensions read their code from a file on your Mac; it never enters the model’s conversation.</p></div>
 
       <div class="callout warn"><strong class="t">Unpair what you don’t use</strong>
