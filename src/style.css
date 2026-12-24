@@ -205,3 +205,5 @@ pre.hl-code .lang { position: absolute; top: 6px; right: 10px; font: 500 0.68rem
 .hljs-variable, .hljs-template-variable { color: #f2b84b; }
 /* small floating panels (the buddy): no frame, they have their own shape */
 .shot.bare img { border: 0; border-radius: 0; box-shadow: none; background: none; }
+/* a still diagram: scrolls sideways on narrow screens so its text stays readable */
+.diagram { margin: 20px 0; overflow-x: auto; } .diagram svg { display: block; width: 100%; min-width: 760px; height: auto; }

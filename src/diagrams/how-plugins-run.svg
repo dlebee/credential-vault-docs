@@ -1,0 +1,179 @@
+<svg class="arch" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 776" role="img" aria-labelledby="arch-t arch-d">
+  <title id="arch-t">How plugins run</title>
+  <desc id="arch-d">On your Mac, the credential-vault app runs each plugin's plugin.wasm in its own sandbox. The example shows two vaults, each a small Linux VM with its own agent and its own encrypted disk. Vault 1 runs the daemons of plugins A and B, which share its disk. Vault 2 runs the daemon of plugin C. An unlock gate guards both: a vault's VM is off until you approve with your unlock method, and it shuts down when its time is up. Three paths cross between the app and each vault over vsock. Path 1, control: a plugin's tab and its plugin.wasm talk to the engine, which reaches that plugin's daemon through the vault's agent. Path 2, tool traffic: your own tools connect to a plugin's local channel, which is piped to that plugin's daemon and does not pass through plugin.wasm. Path 3, internet: every daemon goes out through the app's egress proxy, which allows only hosts in that vault's rules.</desc>
+  <style>
+    .arch { --a-bg: var(--surface, #ffffff); --a-box: var(--surface-2, #efede7); --a-ink: var(--ink, #14171f); --a-ink2: var(--ink-2, #565b68);
+      --a-line: var(--ink-3, #8b909c); --a1: #1f7a52; --a2: #2f62c9; --a3: #9a6200; font-family: var(--font, Inter, ui-sans-serif, system-ui, sans-serif); }
+    @media (prefers-color-scheme: dark) { .arch { --a-bg: var(--surface, #141822); --a-box: var(--surface-2, #1b2130); --a-ink: var(--ink, #eef0f5);
+      --a-ink2: var(--ink-2, #aab0bd); --a-line: var(--ink-3, #737a88); --a1: #5cd699; --a2: #8fb2ff; --a3: #f2b45a; } }
+    :root[data-theme="light"] .arch { --a1: #1f7a52; --a2: #2f62c9; --a3: #9a6200; }
+    :root[data-theme="dark"] .arch { --a1: #5cd699; --a2: #8fb2ff; --a3: #f2b45a; }
+    .arch .mac { fill: var(--a-bg); stroke: var(--a-line); stroke-width: 1.2; }
+    .arch .zone { fill: none; stroke: var(--a-ink2); stroke-width: 1.6; }
+    .arch .b { fill: var(--a-box); stroke: var(--a-line); stroke-width: 1.2; }
+    .arch .yours { stroke: var(--a1); stroke-width: 2.2; }
+    .arch .sand { stroke-dasharray: 6 4; }
+    .arch .vs { fill: var(--a-box); opacity: .75; }
+    .arch text { fill: var(--a-ink2); font-size: 13px; }
+    .arch .h { fill: var(--a-ink); font-size: 15px; font-weight: 600; }
+    .arch .m { text-anchor: middle; }
+    .arch .p { fill: none; stroke-width: 2.4; }
+    .arch .p1 { stroke: var(--a1); } .arch .p2 { stroke: var(--a2); } .arch .p3 { stroke: var(--a3); }
+    .arch .gate { stroke: var(--a-ink); stroke-width: 2; }
+    .arch .lk { fill: none; stroke: var(--a-ink); stroke-width: 2; } .arch .lb { fill: var(--a-ink); }
+    .arch .g { fill: none; stroke: var(--a-line); stroke-width: 1.6; }
+    .arch .f1 { fill: var(--a1); } .arch .f2 { fill: var(--a2); } .arch .f3 { fill: var(--a3); } .arch .f0 { fill: var(--a-line); }
+    .arch .n { fill: var(--a-bg); font-size: 13px; font-weight: 700; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="arch-m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="f1" d="M0 0 10 5 0 10z"/></marker>
+    <marker id="arch-m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="f2" d="M0 0 10 5 0 10z"/></marker>
+    <marker id="arch-m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="f3" d="M0 0 10 5 0 10z"/></marker>
+    <marker id="arch-m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="f0" d="M0 0 10 5 0 10z"/></marker>
+  </defs>
+
+  <rect class="mac" x="8" y="8" width="984" height="688" rx="16"/>
+  <text class="h" x="20" y="36">Your Mac</text>
+  <rect class="b gate" x="20" y="52" width="960" height="44" rx="10"/>
+  <path class="lk" d="M39 72V69a4 4 0 0 1 8 0V72"/><rect class="lb" x="36" y="72" width="14" height="10" rx="2"/>
+  <text x="62" y="79"><tspan class="h">Unlock gate</tspan>  a vault’s VM is off until you approve with your unlock method, and shuts down when its time is up</text>
+  <path class="g" d="M800 98V110" marker-end="url(#arch-m0)"/>
+  <g transform="translate(0 60)">
+  <path class="lk" d="M955 74V71a4 4 0 0 1 8 0V74"/><rect class="lb" x="952" y="74" width="14" height="10" rx="2"/>
+  <path class="lk" d="M955 440V437a4 4 0 0 1 8 0V440"/><rect class="lb" x="952" y="440" width="14" height="10" rx="2"/>
+  <rect class="zone" x="160" y="52" width="366" height="366" rx="14"/>
+  <text class="h" x="172" y="78">credential-vault app</text>
+  <text x="172" y="97">a macOS process</text>
+  <rect class="zone" x="620" y="52" width="360" height="350" rx="14"/>
+  <text class="h" x="632" y="78">Vault 1: a small Linux VM</text>
+  <text x="632" y="97">own kernel, no network card</text>
+  <rect class="zone" x="620" y="418" width="360" height="204" rx="14"/>
+  <text class="h" x="632" y="444">Vault 2: another VM</text>
+  <text x="632" y="463">unlocks on its own</text>
+  <text class="h m" x="573" y="78">vsock</text>
+  <text class="m" x="573" y="97">one link</text>
+  <text class="m" x="573" y="113">per vault</text>
+  <rect class="b" x="172" y="114" width="72" height="66" rx="10"/>
+  <text class="h m" x="208" y="137">Tabs</text>
+  <text class="m" x="208" y="155">drawn by</text>
+  <text class="m" x="208" y="172">the app</text>
+  <rect class="b yours sand" x="250" y="114" width="84" height="66" rx="10"/>
+  <text class="h m" x="292" y="137">Plugin A</text>
+  <text class="m" x="292" y="155">plugin.wasm</text>
+  <text class="m" x="292" y="172">sandbox</text>
+  <rect class="b yours sand" x="340" y="114" width="84" height="66" rx="10"/>
+  <text class="h m" x="382" y="137">Plugin B</text>
+  <text class="m" x="382" y="155">plugin.wasm</text>
+  <text class="m" x="382" y="172">sandbox</text>
+  <rect class="b yours sand" x="430" y="114" width="84" height="66" rx="10"/>
+  <text class="h m" x="472" y="137">Plugin C</text>
+  <text class="m" x="472" y="155">plugin.wasm</text>
+  <text class="m" x="472" y="172">sandbox</text>
+  <rect class="b" x="172" y="220" width="342" height="50" rx="10"/>
+  <text class="h m" x="343" y="243">Engine</text>
+  <text class="m" x="343" y="261">answers every call the plugins make</text>
+  <rect class="b" x="172" y="286" width="342" height="50" rx="10"/>
+  <text class="h m" x="343" y="309">Channels</text>
+  <text class="m" x="343" y="327">each plugin has its own port or socket</text>
+  <rect class="b" x="172" y="352" width="342" height="50" rx="10"/>
+  <text class="h m" x="343" y="375">Egress proxy</text>
+  <text class="m" x="343" y="393">only hosts in that vault’s rules</text>
+  <rect class="b" x="20" y="220" width="116" height="50" rx="10"/>
+  <text class="h m" x="78" y="243">Stand-in files</text>
+  <text class="m" x="78" y="261">no real login</text>
+  <rect class="b" x="20" y="286" width="116" height="50" rx="10"/>
+  <text class="h m" x="78" y="309">Your tools</text>
+  <text class="m" x="78" y="327">kubectl, git</text>
+  <rect class="b" x="632" y="114" width="80" height="274" rx="10"/>
+  <text class="h m" x="672" y="137">Agent</text>
+  <text class="m" x="672" y="155">starts the</text>
+  <text class="m" x="672" y="172">daemons</text>
+  <text class="m" x="672" y="249">routes</text>
+  <text class="m" x="672" y="315">pipes</text>
+  <text class="m" x="672" y="381">relays</text>
+  <rect class="b yours" x="748" y="114" width="110" height="130" rx="10"/>
+  <text class="h m" x="803" y="137">Plugin A</text>
+  <text class="m" x="803" y="155">daemon</text>
+  <text class="m" x="803" y="184">control socket</text>
+  <path class="p p1" d="M715 180H745" marker-start="url(#arch-m1)" marker-end="url(#arch-m1)"/>
+  <text class="m" x="803" y="207">channel socket</text>
+  <path class="p p2" d="M715 203H745" marker-start="url(#arch-m2)" marker-end="url(#arch-m2)"/>
+  <text class="m" x="803" y="230">HTTPS_PROXY</text>
+  <path class="p p3" d="M745 226H715" marker-end="url(#arch-m3)"/>
+  <path class="g" d="M861 179H881" marker-start="url(#arch-m0)" marker-end="url(#arch-m0)"/>
+  <rect class="b yours" x="748" y="258" width="110" height="130" rx="10"/>
+  <text class="h m" x="803" y="281">Plugin B</text>
+  <text class="m" x="803" y="299">daemon</text>
+  <text class="m" x="803" y="328">control socket</text>
+  <path class="p p1" d="M715 324H745" marker-start="url(#arch-m1)" marker-end="url(#arch-m1)"/>
+  <text class="m" x="803" y="351">channel socket</text>
+  <path class="p p2" d="M715 347H745" marker-start="url(#arch-m2)" marker-end="url(#arch-m2)"/>
+  <text class="m" x="803" y="374">HTTPS_PROXY</text>
+  <path class="p p3" d="M745 370H715" marker-end="url(#arch-m3)"/>
+  <path class="g" d="M861 323H881" marker-start="url(#arch-m0)" marker-end="url(#arch-m0)"/>
+  <path class="b" d="M884 124V378A42 10 0 0 0 968 378V124A42 10 0 0 0 884 124A42 10 0 0 0 968 124"/>
+  <text class="h m" x="926" y="229.0">Encrypted</text>
+  <text class="h m" x="926" y="247.0">disk</text>
+  <text class="m" x="926" y="267.0">shared by</text>
+  <text class="m" x="926" y="284.0">plugins in</text>
+  <text class="m" x="926" y="301.0">this vault</text>
+  <rect class="b" x="632" y="478" width="80" height="130" rx="10"/>
+  <text class="h m" x="672" y="501">Agent</text>
+  <text class="m" x="672" y="519">its own</text>
+  <text class="m" x="672" y="548">routes</text>
+  <text class="m" x="672" y="571">pipes</text>
+  <text class="m" x="672" y="594">relays</text>
+  <rect class="b yours" x="748" y="478" width="110" height="130" rx="10"/>
+  <text class="h m" x="803" y="501">Plugin C</text>
+  <text class="m" x="803" y="519">daemon</text>
+  <text class="m" x="803" y="548">control socket</text>
+  <path class="p p1" d="M715 544H745" marker-start="url(#arch-m1)" marker-end="url(#arch-m1)"/>
+  <text class="m" x="803" y="571">channel socket</text>
+  <path class="p p2" d="M715 567H745" marker-start="url(#arch-m2)" marker-end="url(#arch-m2)"/>
+  <text class="m" x="803" y="594">HTTPS_PROXY</text>
+  <path class="p p3" d="M745 590H715" marker-end="url(#arch-m3)"/>
+  <path class="g" d="M861 543H881" marker-start="url(#arch-m0)" marker-end="url(#arch-m0)"/>
+  <path class="b" d="M884 488V598A42 10 0 0 0 968 598V488A42 10 0 0 0 884 488A42 10 0 0 0 968 488"/>
+  <text class="h m" x="926" y="521.0">Encrypted</text>
+  <text class="h m" x="926" y="539.0">disk</text>
+  <text class="m" x="926" y="559.0">shared by</text>
+  <text class="m" x="926" y="576.0">plugins in</text>
+  <text class="m" x="926" y="593.0">this vault</text>
+  <rect class="b" x="330" y="662" width="300" height="44" rx="10"/>
+  <text class="m" x="480" y="689"><tspan class="h">Internet</tspan>  cloud APIs, clusters, git hosts</text>
+  <path class="p p1" d="M190 183V217" marker-start="url(#arch-m1)" marker-end="url(#arch-m1)"/>
+  <text x="198" y="205">events, view</text>
+  <path class="p p1" d="M292 183V217" marker-start="url(#arch-m1)" marker-end="url(#arch-m1)"/>
+  <path class="p p1" d="M382 183V217" marker-start="url(#arch-m1)" marker-end="url(#arch-m1)"/>
+  <path class="p p1" d="M472 183V217" marker-start="url(#arch-m1)" marker-end="url(#arch-m1)"/>
+  <text class="m" x="337" y="205">cv calls</text>
+  <rect class="b" x="555" y="124" width="36" height="488" rx="12"/>
+  <path class="p p1" d="M517 245H552" marker-start="url(#arch-m1)" marker-end="url(#arch-m1)"/>
+  <path class="p p1" d="M594 245H629" marker-start="url(#arch-m1)" marker-end="url(#arch-m1)"/>
+  <circle class="f1" cx="573" cy="245" r="11"/><text class="n" x="573" y="249.5">1</text>
+  <path class="p p1" d="M594 544H629" marker-start="url(#arch-m1)" marker-end="url(#arch-m1)"/>
+  <circle class="f1" cx="573" cy="544" r="11"/><text class="n" x="573" y="548.5">1</text>
+  <path class="p p2" d="M517 311H552" marker-start="url(#arch-m2)" marker-end="url(#arch-m2)"/>
+  <path class="p p2" d="M594 311H629" marker-start="url(#arch-m2)" marker-end="url(#arch-m2)"/>
+  <circle class="f2" cx="573" cy="311" r="11"/><text class="n" x="573" y="315.5">2</text>
+  <path class="p p2" d="M594 567H629" marker-start="url(#arch-m2)" marker-end="url(#arch-m2)"/>
+  <circle class="f2" cx="573" cy="567" r="11"/><text class="n" x="573" y="571.5">2</text>
+  <path class="p p3" d="M552 377H517" marker-end="url(#arch-m3)"/>
+  <path class="p p3" d="M629 377H594" marker-end="url(#arch-m3)"/>
+  <circle class="f3" cx="573" cy="377" r="11"/><text class="n" x="573" y="381.5">3</text>
+  <path class="p p3" d="M629 590H594" marker-end="url(#arch-m3)"/>
+  <circle class="f3" cx="573" cy="590" r="11"/><text class="n" x="573" y="594.5">3</text>
+  <path class="p p2" d="M139 311H169" marker-start="url(#arch-m2)" marker-end="url(#arch-m2)"/>
+  <path class="p p3" d="M480 405V659" marker-end="url(#arch-m3)"/>
+  <path class="g" d="M169 245H139" marker-end="url(#arch-m0)"/>
+  <path class="g" d="M78 271V284" marker-end="url(#arch-m0)"/>
+  <circle class="f1" cx="32" cy="456" r="11"/><text class="n" x="32" y="460.5">1</text>
+  <text x="52" y="460.5"><tspan class="h">Control</tspan>  the tab and plugin.wasm reach their daemon</text>
+  <circle class="f2" cx="32" cy="488" r="11"/><text class="n" x="32" y="492.5">2</text>
+  <text x="52" y="492.5"><tspan class="h">Tool traffic</tspan>  piped between your tools and the daemon</text>
+  <circle class="f3" cx="32" cy="520" r="11"/><text class="n" x="32" y="524.5">3</text>
+  <text x="52" y="524.5"><tspan class="h">Internet</tspan>  daemons go out through the proxy</text>
+  <rect class="b yours" x="21" y="544" width="22" height="16" rx="4"/>
+  <text x="52" y="557">A plugin’s own part</text>
+  </g>
+</svg>
