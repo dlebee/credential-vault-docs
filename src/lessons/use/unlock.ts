@@ -54,11 +54,10 @@ export const unlock: Lesson = {
       ${shot('vault-locked.png', 'A locked vault named work: a large fingerprint button labelled Unlock with Touch ID, and the text work is locked.', 'A locked vault. Its plugins, tools and rules are sealed until you unlock it.')}
 
       <h2 id="buddy"><span class="step">2</span>The buddy</h2>
-      <p>The <strong>buddy</strong> floats above your other apps. Each vault is a dial whose ring drains with the time
-      left: press inside to <b>Unlock</b> or <b>Lock</b>, and the key at the bottom locks every vault. Drag it anywhere;
+      <p>The <strong>buddy</strong> floats above your other apps. Each vault is a lock that drains like water as its time runs out: press inside to <b>Unlock</b> or <b>Lock</b>, and the key at the bottom locks every vault. Drag it anywhere;
       right-click hides it; the icon on top opens the app.</p>
       <div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap">
-        ${shot('buddy.png', 'The buddy: a tall pill with the app icon, a dial for prod with time left, a dial for staging showing locked, and a key button.', 'Two vaults: <b>prod</b> open, <b>staging</b> locked.', 90)}
+        ${shot('buddy.png', 'The buddy: a tall pill with a lock for each vault. The lock for prod is open and drains like water, now yellow with 8:00 left; the one for staging is closed and grey. A key button is below.', 'Two vaults: <b>prod</b> open, <b>staging</b> locked.', 90)}
         ${shot('buddy-reminder.png', 'The buddy with a bubble: prod locks in 2:00, and a Keep open button.', 'Two minutes before it locks. Keep open asks for your approval.', 280, false)}
       </div>
 

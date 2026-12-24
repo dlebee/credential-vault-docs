@@ -2,7 +2,7 @@ import './style.css'
 import { parts, lessons, homePage, partOf } from './lessons/index.ts'
 import type { Lesson, Part } from './lessons/types.ts'
 
-const mark = `${import.meta.env.BASE_URL}mark.png`
+const mark = `${import.meta.env.BASE_URL}logo.svg`
 const app = document.querySelector<HTMLDivElement>('#app')!
 const firstOf = (p: Part) => p.sections.flatMap((s) => s.items).find((i) => i.lesson)?.lesson
 

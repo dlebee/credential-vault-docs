@@ -37,7 +37,7 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--surface-2)
   display: flex; align-items: center; gap: 8px 20px; padding: 10px 16px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--paper); text-decoration: none;
   font: 600 1.05rem var(--display); }
-.brand img { width: 28px; height: 28px; }
+.brand img { width: 24px; height: 28px; }
 .brand small { font: 500 0.7rem var(--mono); color: var(--mint); letter-spacing: 0.08em; text-transform: uppercase; }
 .parts { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
 .parts a { color: #c8cedb; text-decoration: none; padding: 6px 12px; border-radius: 99px; font-size: 0.9rem; font-weight: 500;
